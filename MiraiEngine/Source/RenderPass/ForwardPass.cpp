@@ -6,10 +6,10 @@
 
 namespace mirai {
     ForwardPass::ForwardPass() : FrameGraphRenderPass("forward_pass") {
-        shader = std::make_shared<ShaderMaterial>("TriangleMaterial");
+        shader = std::make_shared<ShaderMaterial>("ForwardPassMaterial");
         shader->create_from_file({
-            "SPIRV/main.vert.spv",
-            "SPIRV/main.frag.spv",
+            "SPIRV/forward_pass.vert.spv",
+            "SPIRV/forward_pass.frag.spv",
         });
         shader->set_depth_write(true);
         shader->set_depth_test(true);
@@ -28,7 +28,7 @@ namespace mirai {
         mesh_instance_set = RenderingDevice::get()->create_uniform_set(mesh_instance_layout, (uint32_t)std::size(mesh_instance_layout), 3, "mesh_instance_set");
     }
 
-    void ForwardPass::render(CommandBuffer *command_buffer, FrameGraph *frame_graph, const FrameGraphNode *node, Scene *scene) {
+    void ForwardPass::render(CommandBuffer *command_buffer, FrameGraph *frame_graph, FrameGraphNode *node, Scene *scene) {
         ASSERT(node != nullptr);
 
         ScopedGpuProfiling(command_buffer, "Forward Pass");
