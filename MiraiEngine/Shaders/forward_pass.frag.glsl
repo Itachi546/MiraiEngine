@@ -45,5 +45,5 @@ void main() {
         emissive *= sample_texture(material.emissive_texture, fs_in.uv).rgb;
 
     col += max(dot(n, normalize(vec3(-1.0f, 1.0f, 1.0f))), 0.1f) * albedo.rgb + emissive;
-    fragColor = vec4(col.rgb, 1.0f);
+    fragColor = vec4(col.rgb, albedo.a);
 }
