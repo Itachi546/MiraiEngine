@@ -7,6 +7,8 @@ namespace mirai {
       public:
         GBufferPass();
 
+        void initialize(FrameGraph *frame_graph, const FrameGraphNode *node) override;
+
         void render(CommandBuffer *command_buffer, FrameGraph *frame_graph, FrameGraphNode *node, Scene *scene) override;
 
         ~GBufferPass();
