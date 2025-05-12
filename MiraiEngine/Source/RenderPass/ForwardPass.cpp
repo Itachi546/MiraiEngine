@@ -67,18 +67,19 @@ namespace mirai {
         if (render_batches.size() > 0) {
             UniformSetID uniform_sets[] = {scene->per_frame_uniform_set, mesh_instance_set};
             for (auto &batch : render_batches) {
-                opaque_shader->set_uniform_sets(uniform_sets, (uint32_t)std::size(uniform_sets));
-                opaque_shader->bind(command_buffer, &node->renderpass_info);
-
-                if (batch.batch_type == RENDERBATCH_TYPE_OPAQUE)
+                if (batch.batch_type == RENDERBATCH_TYPE_OPAQUE) {
+                    opaque_shader->set_uniform_sets(uniform_sets, (uint32_t)std::size(uniform_sets));
+                    opaque_shader->bind(command_buffer, &node->renderpass_info);
                     draw_batch(&batch, opaque_shader->get_pipeline_id());
+                }
             }
 
             for (auto &batch : render_batches) {
-                transparent_shader->set_uniform_sets(uniform_sets, (uint32_t)std::size(uniform_sets));
-                transparent_shader->bind(command_buffer, &node->renderpass_info);
-                if (batch.batch_type == RENDERBATCH_TYPE_TRANSPARENT)
+                if (batch.batch_type == RENDERBATCH_TYPE_TRANSPARENT) {
+                    transparent_shader->set_uniform_sets(uniform_sets, (uint32_t)std::size(uniform_sets));
+                    transparent_shader->bind(command_buffer, &node->renderpass_info);
                     draw_batch(&batch, transparent_shader->get_pipeline_id());
+                }
             }
         }
         command_buffer->end_render_pass();
@@ -87,9 +88,5 @@ namespace mirai {
     }
 
     ForwardPass::~ForwardPass() {
-        if (transparent_shader)
-            transparent_shader = nullptr;
-        if (opaque_shader)
-            opaque_shader = nullptr;
     }
 } // namespace mirai
